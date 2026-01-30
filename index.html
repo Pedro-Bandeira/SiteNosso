@@ -1,0 +1,142 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Um site sobre nós</title>
+  <style>
+    :root {
+      --bg: #0f1c1b;
+      --bg-accent: #102827;
+      --text: #f2efe8;
+      --muted: #b8b1a6;
+      --gold: #fff1d8;
+      --shadow: rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Playfair Display", "Times New Roman", serif;
+      background: radial-gradient(circle at top, #1d2b3b 0%, var(--bg) 45%, #0b0e15 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 64px 24px 72px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 32px;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      letter-spacing: 1px;
+    }
+
+    .hero {
+      position: relative;
+      margin: 0 auto 24px;
+      max-width: 760px;
+      max-height: 500px;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 24px 50px var(--shadow);
+      text-align: center;
+      display: flex;
+    }
+
+    .hero img {
+      max-width: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      background: #0b0e15;
+      height: auto;
+      display: block;
+    }
+
+    .counter {
+      margin-top: 12px;
+      font-size: clamp(1.1rem, 2vw, 1.5rem);
+      color: var(--gold);
+      letter-spacing: 0.5px;
+    }
+
+    .carousel {
+      margin-top: 48px;
+      overflow: hidden;
+      border-radius: 24px;
+      background: rgba(16, 22, 40, 0.7);
+      border: 1px solid rgba(199, 165, 106, 0.2);
+      padding: 18px;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 18px;
+      animation: slide 36s linear infinite;
+      width: max-content;
+    }
+
+    .carousel img {
+      width: min(280px, 60vw);
+      height: 180px;
+      object-fit: contain;
+      object-position: center 15%;
+      background: #0b0e15;
+      border-radius: 18px;
+      box-shadow: 0 14px 30px var(--shadow);
+      flex-shrink: 0;
+    }
+
+    @keyframes slide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-66.666%); }
+    }
+
+    @media (max-width: 720px) {
+      .carousel-track { animation-duration: 42s; }
+      .carousel img { height: 150px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>Nos amando desde 2017</h1>
+
+    <section class="hero">
+      <img src="src/images/image1.jpeg" alt="Foto principal" />
+    </section>
+
+    <div class="counter" id="counter">0 dias juntos e contando...</div>
+
+    <section class="carousel" aria-label="Carrossel de fotos">
+      <div class="carousel-track" id="carouselTrack">
+        <img src="src/images/image2.jpeg" alt="Foto 1" />
+        <img src="src/images/image3.jpeg" alt="Foto 2" />
+        <img src="src/images/image5.jpeg" alt="Foto 3" />
+        <img src="src/images/image7.jpeg" alt="Foto 4" />
+        <img src="src/images/image8.jpeg" alt="Foto 5" />
+        <img src="src/images/image9.jpeg" alt="Foto 6" />
+        <img src="src/images/image10.jpeg" alt="Foto 7" />
+        <img src="src/images/image11.jpeg" alt="Foto 8" />
+        <img src="src/images/image13.jpeg" alt="Foto 9" />
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var startDate = new Date(2017, 10, 28); // 28/11/2017
+      var now = new Date();
+      var diffTime = now.setHours(0,0,0,0) - startDate.setHours(0,0,0,0);
+      var diffDays = Math.max(0, Math.floor(diffTime / (1000 * 60 * 60 * 24)));
+      var counter = document.getElementById('counter');
+      counter.textContent = diffDays + ' dias juntos e contando...';
+    })();
+  </script>
+</body>
+</html>
